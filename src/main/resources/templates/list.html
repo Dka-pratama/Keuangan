@@ -1,0 +1,77 @@
+<!doctype html>
+<html xmlns:th="https://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daftar Transaksi</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: #f1f1f1;
+        margin: 40px;
+      }
+      h1 {
+        color: #333;
+      }
+      a {
+        display: inline-block;
+        color: white;
+        padding: 8px 16px;
+        text-decoration: none;
+        border-radius: 5px;
+        margin-bottom: 15px;
+      }
+      a.tambah {
+        background: #0cff7a;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+      }
+      th,
+      td {
+        padding: 10px;
+        border: 1px solid #dbdbdb;
+        text-align: left;
+      }
+      th {
+        background: #333;
+        color: white;
+      }
+      tr:nth-child(even) {
+        background: #c9c9c9;
+      }
+      a.edit {
+        color: #240cff;
+      }
+      a.hapus {
+        color: #ff0c0c;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Daftar Transaksi Keuangan</h1>
+    <a class="tambah" th:href="@{/tambah}">Tambah Transaksi</a>
+
+    <table border="1">
+      <tr>
+        <th>Keterangan</th>
+        <th>Jumlah</th>
+        <th>Jenis</th>
+        <th>Tanggal</th>
+        <th>Aksi</th>
+      </tr>
+      <tr th:each="t : ${daftarTransaksi}">
+        <td th:text="${t.keterangan}"></td>
+        <td th:text="${t.jumlah}"></td>
+        <td th:text="${t.jenis}"></td>
+        <td th:text="${t.tanggal}"></td>
+        <td>
+          <a class="edit" th:href="@{/edit/{id}(id=${t.id})}">Edit</a>
+          <a class="hapus" th:href="@{/hapus/{id}(id=${t.id})}">Hapus</a>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
